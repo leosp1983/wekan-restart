@@ -1,0 +1,14 @@
+---
+- hosts: wekan
+  gather_facts: no
+  
+  tasks:
+
+  - name: Restart da aplicação Wekan (stop)
+    shell: snap stop wekan
+
+  - pause: 
+      seconds: 10
+
+  - name: Restart da aplicação Wekan (start) 
+    shell: snap start wekan
